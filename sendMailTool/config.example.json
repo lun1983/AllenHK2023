@@ -1,0 +1,13 @@
+{
+  "smtp_server": "smtp.example.com",
+  "smtp_port": 25,
+  "smtp_security": "starttls",
+  "username": "sender@example.com",
+  "password": "replace-with-your-mailbox-or-app-password",
+  "from_email": "sender@example.com",
+  "to_email": "recipient@example.com",
+  "subject": "Email subject",
+  "content": "Email body content",
+  "attachment_path": "",
+  "attachment_name": ""
+}
