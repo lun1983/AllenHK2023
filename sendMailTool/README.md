@@ -30,6 +30,20 @@ cp config.example.json config.json
 
 ## 发送
 
+### Windows 可执行程序
+
+在 Windows 上安装 Python 3，然后双击运行 `build_windows.bat`。脚本会创建 `dist` 文件夹，其中包含 `MailSender.exe`、`config.json` 和运行说明。首次使用前，编辑 `dist\config.json` 填写真实 SMTP 配置；可双击 `Run-MailSender.bat` 发送邮件。若已有 `dist\config.json`，重新构建时脚本会保留它。
+
+也可以在命令提示符中直接运行 `dist\MailSender.exe`，或指定配置文件：
+
+```bat
+dist\MailSender.exe --config "C:\path\to\config.json"
+```
+
+Windows 可执行文件需要在 Windows 上构建；macOS 上生成的可执行文件不能直接在 Windows 运行。
+
+### Python 源码运行
+
 ```sh
 python3 mail_sender.py
 ```

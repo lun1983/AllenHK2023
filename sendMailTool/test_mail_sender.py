@@ -23,6 +23,16 @@ def sample_config() -> dict[str, object]:
 
 
 class MailSenderTests(unittest.TestCase):
+    def test_default_config_path_is_next_to_frozen_executable(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            executable_path = Path(temporary_directory) / "MailSender.exe"
+            with patch.object(mail_sender.sys, "frozen", True, create=True):
+                with patch.object(mail_sender.sys, "executable", str(executable_path)):
+                    self.assertEqual(
+                        mail_sender.default_config_path(),
+                        (Path(temporary_directory) / "config.json").resolve(),
+                    )
+
     def test_create_message_includes_configured_attachment_name(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
             attachment_path = Path(temporary_directory) / "original.txt"

@@ -117,13 +117,19 @@ def send_email(config: dict[str, Any], message: EmailMessage) -> None:
             server.send_message(message)
 
 
+def default_config_path() -> Path:
+    if getattr(sys, "frozen", False):
+        return Path(sys.executable).resolve().with_name("config.json")
+    return Path(__file__).resolve().with_name("config.json")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Send an email using an SMTP JSON configuration.")
     parser.add_argument(
         "-c",
         "--config",
         type=Path,
-        default=Path(__file__).with_name("config.json"),
+        default=default_config_path(),
         help="configuration file path (default: config.json beside this program)",
     )
     args = parser.parse_args()
